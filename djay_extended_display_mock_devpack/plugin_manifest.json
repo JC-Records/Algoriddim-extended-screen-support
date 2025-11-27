@@ -1,0 +1,8 @@
+{
+  "plugin_id": "com.community.djay.extendeddisplay",
+  "name": "Extended Display Support",
+  "version": "0.9.1",
+  "entry_class": "ExtendedDisplayService",
+  "requires_renderer_access": true,
+  "description": "Enables waveform + deck metadata rendering on secondary displays using DJDeckRenderer."
+}

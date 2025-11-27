@@ -1,0 +1,2 @@
+MIT License (mock)
+Permission is granted to use this for demonstration.
