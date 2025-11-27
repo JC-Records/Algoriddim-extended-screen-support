@@ -1,0 +1,11 @@
+commit a1f3c9d
+Author: Rusty <rust@local>
+Date:   2025-11-27 11:44:06.373315
+
+    Align dual branding: Algoriddim extended screen support and djay extended display.
+
+commit 9bc27de
+Author: Shadz <shadz@local>
+Date:   2025-11-27 11:44:06.373332
+
+    Add security advisory, funding config, and codeowners metadata.

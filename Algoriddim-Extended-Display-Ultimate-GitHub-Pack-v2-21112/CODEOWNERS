@@ -1,0 +1,6 @@
+# CODEOWNERS mock
+
+*       @rusty-dev @shadz-ai
+/docs/  @NightwaveOps
+/src/   @PulseEngine
+/tests/ @BeatLabDev

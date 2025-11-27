@@ -1,0 +1,10 @@
+{
+  "name": "Extended Display Roadmap",
+  "columns": [
+    {"name": "Backlog"},
+    {"name": "Design"},
+    {"name": "Prototype"},
+    {"name": "Review"},
+    {"name": "Done"}
+  ]
+}
