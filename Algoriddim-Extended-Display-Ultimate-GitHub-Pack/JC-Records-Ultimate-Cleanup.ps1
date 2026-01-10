@@ -34,12 +34,12 @@ function Remove-ItemSafe {
     if (Test-Path $Path) {
         try {
             Remove-Item -Path $Path -Recurse -Force -ErrorAction Stop
-            Write-Log "Removed $Label: $Path"
+            Write-Log "Removed ${Label}: $Path"
         } catch {
-            Write-Log "Failed to remove $Label: $Path ($($_.Exception.Message))"
+            Write-Log "Failed to remove ${Label}: $Path ($($_.Exception.Message))"
         }
     } else {
-        Write-Log "Skipped $Label (not found): $Path"
+        Write-Log "Skipped ${Label} (not found): $Path"
     }
 }
 
