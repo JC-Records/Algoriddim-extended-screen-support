@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cheeky Dog Salon Portal</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+  </head>
+  <body>
+    <header class="hero">
+      <h1>Cheeky Dog Salon</h1>
+      <p>Grooming & Doggy Day Care Staff + Customer Portal</p>
+    </header>
+
+    <main>
+      <section class="card login-card">
+        <h2>Portal Login</h2>
+        <form id="loginForm">
+          <label>
+            Email
+            <input type="email" id="loginEmail" required />
+          </label>
+          <label>
+            Name
+            <input type="text" id="loginName" required />
+          </label>
+          <label>
+            Role
+            <select id="loginRole" required>
+              <option value="">Select role</option>
+              <option value="staff">Staff</option>
+              <option value="customer">Customer</option>
+            </select>
+          </label>
+          <button type="submit">Sign In</button>
+        </form>
+        <p id="currentUserLabel" class="muted"></p>
+      </section>
+
+      <section id="staffSection" class="card hidden">
+        <h2>Staff Hub</h2>
+        <div class="grid two">
+          <div>
+            <h3>Employee Profiles</h3>
+            <form id="employeeForm" class="tight-form">
+              <input id="employeeName" placeholder="Employee name" required />
+              <input id="employeeNumber" placeholder="Employee number" required />
+              <input id="employeePosition" placeholder="Position" required />
+              <button>Add/Update Employee</button>
+            </form>
+            <ul id="employeeList"></ul>
+          </div>
+          <div>
+            <h3>Roster Calendar</h3>
+            <form id="rosterForm" class="tight-form">
+              <input id="rosterDate" type="date" required />
+              <input id="rosterShift" placeholder="Shift e.g. 08:00 - 16:00" required />
+              <button>Add Shift</button>
+            </form>
+            <div id="rosterCalendar" class="calendar"></div>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <div>
+            <h3>Time Keeping QR (Lunch Room)</h3>
+            <div class="qr-box"><canvas id="staffQrCanvas"></canvas></div>
+            <p class="muted">Staff scan this QR to clock in/out.</p>
+            <button id="clockToggleBtn">Clock In / Out</button>
+            <ul id="timeLogList"></ul>
+          </div>
+          <div>
+            <h3>Leave & Sick Certificates</h3>
+            <form id="leaveForm" class="tight-form">
+              <input id="leaveFrom" type="date" required />
+              <input id="leaveTo" type="date" required />
+              <select id="leaveType" required>
+                <option value="Annual">Annual Leave</option>
+                <option value="Sick">Sick Leave</option>
+              </select>
+              <textarea id="leaveReason" placeholder="Reason" required></textarea>
+              <label>Sick certificate (file name stored)
+                <input id="certificateFile" type="file" />
+              </label>
+              <button>Submit Request</button>
+            </form>
+            <ul id="leaveList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="customerSection" class="card hidden">
+        <h2>Customer Hub</h2>
+        <div class="grid two">
+          <div>
+            <h3>Dog Profiles</h3>
+            <form id="dogForm" class="tight-form">
+              <input id="dogName" placeholder="Dog name" required />
+              <input id="dogBreed" placeholder="Breed" required />
+              <input id="dogAge" type="number" min="0" placeholder="Age" required />
+              <input id="ownerPhone" placeholder="Owner contact number" required />
+              <input id="preferredVet" placeholder="Preferred vet" required />
+              <select id="vaccinationStatus" required>
+                <option value="Up to date">Vaccinations up to date</option>
+                <option value="Needs update">Vaccinations need update</option>
+              </select>
+              <button>Save Dog Profile</button>
+            </form>
+            <ul id="dogList"></ul>
+          </div>
+          <div>
+            <h3>Bookings</h3>
+            <form id="bookingForm" class="tight-form">
+              <input id="bookingDog" placeholder="Dog name" required />
+              <input id="bookingDate" type="date" required />
+              <select id="bookingService" required>
+                <option value="Grooming">Grooming</option>
+                <option value="Day Care">Day Care</option>
+              </select>
+              <textarea id="bookingNotes" placeholder="Special instructions"></textarea>
+              <button>Create Booking</button>
+            </form>
+            <ul id="bookingList"></ul>
+          </div>
+        </div>
+
+        <div>
+          <h3>Door QR Check-in / Check-out</h3>
+          <div class="grid two">
+            <div class="qr-box"><canvas id="doorInQrCanvas"></canvas><p>Door Check-In QR</p></div>
+            <div class="qr-box"><canvas id="doorOutQrCanvas"></canvas><p>Door Check-Out QR</p></div>
+          </div>
+          <form id="doorScanForm" class="tight-form">
+            <input id="doorDogName" placeholder="Dog name to check in/out" required />
+            <select id="doorAction">
+              <option value="check-in">Scan Check-In code</option>
+              <option value="check-out">Scan Check-Out code</option>
+            </select>
+            <button>Process Scan</button>
+          </form>
+          <ul id="doorLogList"></ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <small>Cheeky Dog Salon • Built for operations, care, and happy tails.</small>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
